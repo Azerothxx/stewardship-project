@@ -26,27 +26,71 @@ export function useLightbox(): LightboxContextValue {
   return ctx;
 }
 
+const FOCUSABLE_SELECTOR =
+  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
 function LightboxModal({
   item,
   onClose,
+  triggerRef,
 }: {
   item: ImageMediaItem;
   onClose: () => void;
+  triggerRef: React.RefObject<HTMLElement | null>;
 }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
+  // Scroll lock and initial focus
   useEffect(() => {
     closeButtonRef.current?.focus();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Capture ref value for cleanup function
+    const triggerEl = triggerRef.current;
     return () => {
       document.body.style.overflow = prev;
+      // Restore focus to trigger element on close
+      triggerEl?.focus();
     };
-  }, []);
+  }, [triggerRef]);
 
+  // Escape key and focus trap
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      // Focus trap: keep Tab/Shift+Tab within the modal
+      if (e.key === "Tab") {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+
+        const focusableElements = Array.from(
+          dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        ).filter((el) => el.offsetParent !== null); // visible only
+
+        if (focusableElements.length === 0) return;
+
+        const firstEl = focusableElements[0];
+        const lastEl = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey) {
+          // Shift+Tab: if on first element, wrap to last
+          if (document.activeElement === firstEl) {
+            e.preventDefault();
+            lastEl.focus();
+          }
+        } else {
+          // Tab: if on last element, wrap to first
+          if (document.activeElement === lastEl) {
+            e.preventDefault();
+            firstEl.focus();
+          }
+        }
+      }
     };
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
@@ -54,6 +98,7 @@ function LightboxModal({
 
   return createPortal(
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       role="dialog"
       aria-modal="true"
@@ -93,14 +138,22 @@ function LightboxModal({
 
 export function LightboxProvider({ children }: { children: ReactNode }) {
   const [activeItem, setActiveItem] = useState<ImageMediaItem | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
-  const open = useCallback((item: ImageMediaItem) => setActiveItem(item), []);
+  const open = useCallback((item: ImageMediaItem) => {
+    // Store the element that triggered the lightbox for focus restoration
+    triggerRef.current = document.activeElement as HTMLElement | null;
+    setActiveItem(item);
+  }, []);
+
   const close = useCallback(() => setActiveItem(null), []);
 
   return (
     <LightboxContext.Provider value={{ open, close }}>
       {children}
-      {activeItem && <LightboxModal item={activeItem} onClose={close} />}
+      {activeItem && (
+        <LightboxModal item={activeItem} onClose={close} triggerRef={triggerRef} />
+      )}
     </LightboxContext.Provider>
   );
 }
