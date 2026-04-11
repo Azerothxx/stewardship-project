@@ -1,0 +1,23 @@
+import { Section } from "@/app/components/Section";
+import { MemberCard } from "@/app/components/MemberCard";
+import type { Member } from "@/app/types/content";
+
+type MembersSectionProps = {
+  members: Member[];
+};
+
+export function MembersSection({ members }: MembersSectionProps) {
+  return (
+    <Section id="members" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+      <div className="mb-10">
+        <h2 className="text-3xl font-bold text-gray-900">Group Members</h2>
+        <p className="mt-2 text-lg text-gray-600">The team behind the weekly efforts.</p>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {members.map((member) => (
+          <MemberCard key={member.id} member={member} />
+        ))}
+      </div>
+    </Section>
+  );
+}
