@@ -305,31 +305,128 @@ What distinguishes Mintlify from other documentation platforms is its atmospheri
 - Hero gradient simplifies on mobile
 - Full-width sections maintain edge-to-edge treatment
 
-## 9. Agent Prompt Guide
+## 9. Spacing and Layout Tokens
+
+### Spacing Scale
+A consistent 8px-based spacing scale for rhythm and alignment:
+- **2xs**: 4px
+- **xs**: 8px
+- **sm**: 12px
+- **md**: 16px
+- **lg**: 24px
+- **xl**: 32px
+- **2xl**: 48px
+- **3xl**: 64px
+- **4xl**: 96px
+
+### Layout Constants
+- **Max Content Width**: 1200px (maximum width for page containers)
+- **Section Vertical Padding (Desktop)**: 64px–96px (generous breathing room)
+- **Section Vertical Padding (Mobile)**: 48px
+- **Nav Height (Fixed)**: 60px (accommodates navbar + scroll offset)
+- **Page Horizontal Padding (Desktop)**: 32px
+- **Page Horizontal Padding (Mobile)**: 24px
+
+### Border Radius Scale
+- **xs**: 4px (inline code, small tags, tooltips)
+- **sm**: 8px (nav buttons, small containers, transparent buttons)
+- **md**: 16px (standard cards, content containers, image wrappers)
+- **lg**: 24px (featured cards, hero panels, section containers)
+- **full**: 9999px (buttons, inputs, badges, pills — signature pill shape)
+
+### Card Top-Accent Stripe
+- **Thickness**: 4px–6px (default 4px for visual subtlety, up to 6px for emphasis)
+- Applied to: week entry cards, member profile cards, for week-specific identity
+
+### Viewport Breakpoints
+- **Small (Mobile)**: 0–767px (single column, stacked layout)
+- **Medium (Tablet)**: 768px–1023px (two-column, expanded padding)
+- **Large (Desktop)**: 1024px+ (full layout, 3-column grids, maximum content width)
+
+## 10. Animation Library
+
+### Entrance Animations
+**Fade-In Slide-Up (Primary)**
+- Duration: 300ms
+- Easing: `cubic-bezier(0.34, 1.56, 0.64, 1)` (ease-out)
+- Transform: translateY(24px) → translateY(0)
+- Opacity: 0 → 1
+- Use: Cards, tiles, content sections
+
+**Fade-In (Secondary)**
+- Duration: 250ms
+- Easing: `ease-out`
+- Opacity: 0 → 1
+- Use: Text, lightweight elements
+
+**Scale-In (Tertiary)**
+- Duration: 300ms
+- Easing: `cubic-bezier(0.34, 1.56, 0.64, 1)`
+- Transform: scale(0.95) → scale(1)
+- Opacity: 0 → 1
+- Use: Modals, emphasized elements
+
+### Interaction Animations
+**Hover Scale**
+- Duration: 200–250ms
+- Easing: `ease-out`
+- Transform: scale(1) → scale(1.05)
+- Use: Cards, tiles, buttons on hover
+
+**Hover Glow**
+- Duration: 200–250ms
+- Easing: `ease-out`
+- Effect: Subtle box-shadow expansion or filter: drop-shadow
+- Use: Primary CTA buttons, accent elements
+
+### Reduced-Motion Variants
+When `prefers-reduced-motion: reduce` is detected:
+- **Entrance animations**: Replace with opacity-only fade (no translate/scale)
+- **Interaction animations**: Disable entirely or keep opacity only
+- **Duration**: Instant (0ms) or 100ms for opacity fades
+
+### Stagger Delay
+- **Default**: 50–80ms between sequential elements (e.g., card entrance cascade)
+- Use: When multiple items animate in together
+
+### Scroll-Triggered Effects
+- **Parallax/Scale on Card Entry**: Subtle parallax (y-offset 10–20px) or scale (1 → 1.02) as cards scroll into viewport
+- Duration: 400–600ms
+- Easing: `ease-in-out`
+
+## 12. Agent Prompt Guide
 
 ### Quick Color Reference
-- Primary CTA: Near Black (`#0d0d0d`)
+- Primary CTA: Warm Green (`#2d9b6b`)
 - Background: Pure White (`#ffffff`)
-- Heading text: Near Black (`#0d0d0d`)
-- Body text: Gray 700 (`#333333`)
-- Border: `rgba(0,0,0,0.05)` (5% opacity)
-- Brand accent: Green (`#18E299`)
-- Link hover: Brand Green (`#18E299`)
-- Focus ring: Brand Green (`#18E299`)
+- Heading text: Warm Near-Black (`#1a1a1a`)
+- Body text: Warm Gray (`#2d2d2d`)
+- Border: `rgba(0,0,0,0.08)` (8% opacity warm)
+- Brand accent: Warm Green (`#2d9b6b`)
+- Link hover: Warm Green (`#2d9b6b`)
+- Focus ring: Warm Green (`#2d9b6b`)
+- Week 1 Accent: Warm Sand/Ochre (`#d4a574`)
+- Week 2 Accent: Soft Rust/Terracotta (`#c67c5c`)
+- Week 3 Accent: Muted Sage (`#8fa89d`)
+- Week 4 Accent: Warm Clay (`#b8956a`)
+- Week 5 Accent: Deep Warm Brown (`#6b5442`)
 
 ### Example Component Prompts
-- "Create a hero section on white background with atmospheric green-white gradient wash. Headline at 64px Inter weight 600, line-height 1.15, letter-spacing -1.28px, color #0d0d0d. Subtitle at 18px Inter weight 400, line-height 1.50, color #666666. Dark pill CTA (#0d0d0d, 9999px radius, 8px 24px padding) and ghost pill button (white, 1px solid rgba(0,0,0,0.08), 9999px radius)."
-- "Design a card: white background, 1px solid rgba(0,0,0,0.05) border, 16px radius, 24px padding, shadow rgba(0,0,0,0.03) 0px 2px 4px. Title at 20px Inter weight 600, letter-spacing -0.2px. Body at 14px weight 400, #666666."
-- "Build a pill badge: #d4fae8 background, #0fa76e text, 9999px radius, 4px 12px padding, 13px Inter weight 500, uppercase."
-- "Create navigation: white sticky header with backdrop-filter blur(12px). Inter 15px weight 500 for links, #0d0d0d text. Dark pill CTA 'Get Started' right-aligned, 9999px radius. Bottom border: 1px solid rgba(0,0,0,0.05)."
-- "Design a trust section showing company logos in muted gray. Grid layout with 16px radius containers, 1px border at 5% opacity. Label above: 'Loved by your favorite companies' at 13px Inter weight 500, uppercase, tracking 0.65px."
+- "Create a hero section on white background with optional soft warm gradient wash. Headline at 64px Inter weight 700, line-height 1.15, letter-spacing -1.28px, color #1a1a1a. Subtitle at 18px Inter weight 400, line-height 1.50, color #2d2d2d. Primary CTA with warm green (#2d9b6b, 9999px radius, 8px 24px padding, hover-glow) and secondary button (white, 2px solid #2d9b6b, 9999px radius). Entrance animation: fade-in-slide-up 300ms."
+- "Design a week entry card: white background, 1px solid warm border, 16px radius, 24px padding. Top accent stripe (4px) in week color (e.g., #d4a574 for Week 1). Title at 20px Inter weight 700 (#1a1a1a), letter-spacing -0.2px. Body at 16px weight 400, #2d2d2d. On hover: scale 1.05, border shifts to week accent color. Entrance: fade-in-slide-up with stagger."
+- "Build a member card: white background, 16px radius, 24px padding. Top accent stripe (4px) in primary green (#2d9b6b). Profile name at 20px Inter weight 700 (#1a1a1a), role at 14px weight 400 (#2d2d2d). Avatar circular with rounded corners. On hover: scale 1.05, border shifts to green. Animation: fade-in-slide-up with 50ms stagger between cards."
+- "Create navigation: white sticky header (60px height) with backdrop-filter blur. Brand title at 16px Inter weight 500, #1a1a1a. Nav links 14px weight 500, #2d2d2d inactive, #2d9b6b active. Active indicator: underline in primary green or weight shift. Bottom border: 1px warm gray. Hover: transition to primary green 200ms."
+- "Design a section divider: Use week-specific accent color (#d4a574, #c67c5c, etc.) instead of gray. Height: 2px, full-width between sections. Section backgrounds alternate: white (#ffffff), warm off-white (#fafaf8), warm linen (#f5f4f1)."
 
 ### Iteration Guide
-1. Always use full-pill radius (9999px) for buttons and inputs — this is Mintlify's signature shape
-2. Keep borders at 5% opacity (`rgba(0,0,0,0.05)`) — stronger borders break the airy feeling
+1. Always use full-pill radius (9999px) for buttons and inputs — this is the signature shape
+2. Keep borders warm-tinted (8% opacity) — gray borders feel cold; warm borders reinforce community
 3. Letter-spacing scales with font size: -1.28px at 64px, -0.8px at 40px, -0.24px at 24px, normal at 16px
-4. Three weights only: 400 (read), 500 (interact), 600 (announce)
-5. Brand green (`#18E299`) is used sparingly — CTAs and hover states only, never for decorative fills
-6. Geist Mono uppercase for technical labels, Inter for everything else
-7. Section padding is generous: 64px–96px on desktop, 48px on mobile
-8. No gray background sections — white throughout, separation through borders and whitespace
+4. Weights: 400 (body/read), 500 (UI/nav), 700 (headings/announce) — bold headings for impact
+5. Warm green (#2d9b6b) primary accent — used sparingly for CTAs, hover, focus. Week colors for section identity
+6. Geist Mono uppercase for technical labels, Inter for all readable content
+7. Section padding: 64px–96px vertical on desktop, 48px on mobile — generous breathing room
+8. Section backgrounds: Alternate white with warm tints (#fafaf8, #f5f4f1) for visual rhythm
+9. Section dividers: Use week-specific accent colors, not gray — creates visual continuity and uniqueness
+10. Animations: Fade-in-slide-up primary (300ms, ease-out), hover-scale (200ms), staggered entrance (50–80ms between items)
+11. Reduced motion: Detect prefers-reduced-motion, remove all translate/scale, use opacity-only fades or instant appearance
