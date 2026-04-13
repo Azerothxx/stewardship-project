@@ -8,39 +8,32 @@ import { MembersSection } from "@/app/components/MembersSection";
 import { Footer } from "@/app/components/Footer";
 
 const sections = [
-  { id: "hero", label: "Home" },
-  ...weeks.map((w) => ({ id: w.id, label: w.label })),
-  { id: "members", label: "Members" },
-];
-
-const WEEK_ACCENT_VARS = [
-  "var(--color-week-1)",
-  "var(--color-week-2)",
-  "var(--color-week-3)",
-  "var(--color-week-4)",
+    { id: "hero", label: "Home" },
+    ...weeks.map((w) => ({ id: w.id, label: w.label })),
+    { id: "members", label: "Members" },
 ];
 
 export default function Page() {
-  return (
-    <LightboxProvider>
-      <Navbar sections={sections} />
-      <main>
-        <Hero
-          title="Stewardship in Action"
-          tagline="A weekly visual record of our team's progress, efforts, and milestones."
-        />
-        {weeks.map((week, index) => (
-          <div key={week.id}>
-            <WeekSection week={week} index={index} />
-            {/* Week section divider — gradient fade using week accent color */}
-            {index < weeks.length - 1 && (
-              <div className="week-divider" aria-hidden="true" />
-            )}
-          </div>
-        ))}
-        <MembersSection members={members} />
-      </main>
-      <Footer />
-    </LightboxProvider>
-  );
+    return (
+        <LightboxProvider>
+            <Navbar sections={sections} />
+            <main>
+                <Hero
+                    title="Stewardship in Action"
+                    tagline="A weekly visual record of our team's progress, efforts, and milestones."
+                />
+                {weeks.map((week, index) => (
+                    <div key={week.id}>
+                        <WeekSection week={week} index={index} />
+                        {/* Week section divider — gradient fade using week accent color */}
+                        {index < weeks.length - 1 && (
+                            <div className="week-divider" aria-hidden="true" />
+                        )}
+                    </div>
+                ))}
+                <MembersSection members={members} />
+            </main>
+            <Footer />
+        </LightboxProvider>
+    );
 }
