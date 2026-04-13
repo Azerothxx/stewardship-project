@@ -18,12 +18,13 @@ export function ImageTile({ item }: ImageTileProps) {
       type="button"
       onClick={() => open(item)}
       aria-label={`View full size: ${item.alt}`}
-      className="group relative w-full overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="group relative w-full overflow-hidden rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 transition-all duration-250 hover:shadow-md"
       style={{
         aspectRatio: `${item.width} / ${item.height}`,
-        backgroundColor: 'var(--color-neutral-200)',
+        backgroundColor: 'var(--color-border-subtle)',
         boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)',
-        outlineColor: 'var(--color-green-600)',
+        outlineColor: 'var(--color-primary)',
+        borderRadius: 'var(--radius-md)',
       } as React.CSSProperties}
       onMouseEnter={(e) => {
         if (!reducedMotion) {

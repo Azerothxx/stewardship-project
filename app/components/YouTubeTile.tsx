@@ -36,13 +36,13 @@ export function YouTubeTile({ item }: YouTubeTileProps) {
   }
 
   return (
-    <div className="relative w-full overflow-hidden rounded-lg" style={{ aspectRatio: "16 / 9" }}>
+    <div className="relative w-full overflow-hidden rounded-md transition-all duration-250 hover:shadow-md" style={{ aspectRatio: "16 / 9", borderRadius: 'var(--radius-md)' }}>
       <button
         type="button"
         onClick={() => setPlaying(true)}
         aria-label={`Play video: ${item.title}`}
-        className="group relative h-full w-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
-        style={{ outlineColor: 'var(--color-green-600)' } as React.CSSProperties}
+        className="group relative h-full w-full rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 transition-transform duration-250"
+        style={{ outlineColor: 'var(--color-primary)', borderRadius: 'var(--radius-md)' } as React.CSSProperties}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -85,7 +85,7 @@ export function YouTubeTile({ item }: YouTubeTileProps) {
             data-play-button="true"
             className="flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-transform"
             style={{
-              backgroundColor: 'var(--color-green-600)',
+              backgroundColor: 'var(--color-primary)',
               transitionDuration: 'var(--duration-interaction)',
             }}
           >

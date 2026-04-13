@@ -14,7 +14,7 @@ export function MediaGrid({ items }: MediaGridProps) {
   return (
     <div
       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-      style={{ gap: 'var(--space-4)' }}
+      style={{ gap: 'var(--space-lg)' }}
     >
       {items.map((item, index) => {
         if (item.kind === "image") {
