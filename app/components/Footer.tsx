@@ -1,15 +1,15 @@
 export function Footer() {
   return (
     <footer
-      className="py-8 px-4 sm:px-6 lg:px-8 text-center text-sm border-t"
+      className="footer-padding-responsive px-4 sm:px-6 lg:px-8 text-center text-sm border-t transition-colors duration-200"
       style={{
-        backgroundColor: 'var(--color-neutral-100)',
-        borderColor: 'var(--color-neutral-200)',
-        color: 'var(--color-neutral-600)',
+        backgroundColor: 'var(--color-bg-warm-light)',
+        borderColor: 'var(--color-border-subtle)',
+        color: 'var(--color-text-secondary)',
       }}
     >
-      <p>
-        &copy; {new Date().getFullYear()} Stewardship App. All rights reserved.
+      <p style={{ color: 'var(--color-text-muted)' }}>
+        &copy; {new Date().getFullYear()} Stewardship in Action. All rights reserved.
       </p>
     </footer>
   );

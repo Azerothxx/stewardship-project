@@ -99,6 +99,8 @@
   --nav-height: 60px;
   --section-padding-desktop: 64px;
   --section-padding-mobile: 48px;
+  --footer-padding-mobile: 32px;
+  --footer-padding-desktop: 48px;
 
   /* Breakpoints */
   --breakpoint-small: 768px;
@@ -241,5 +243,18 @@ body {
   .section-padding-responsive {
     padding-top: var(--space-4xl);
     padding-bottom: var(--space-4xl);
+  }
+}
+
+/* Responsive Footer Padding Utility */
+.footer-padding-responsive {
+  padding-top: var(--footer-padding-mobile);
+  padding-bottom: var(--footer-padding-mobile);
+}
+
+@media (min-width: 1024px) {
+  .footer-padding-responsive {
+    padding-top: var(--footer-padding-desktop);
+    padding-bottom: var(--footer-padding-desktop);
   }
 }
