@@ -6,31 +6,30 @@ import type { MediaItem } from "@/app/types/content";
 
 type MediaGridProps = {
   items: MediaItem[];
+  weekAccentColor?: string;
 };
 
-export function MediaGrid({ items }: MediaGridProps) {
+export function MediaGrid({ items, weekAccentColor }: MediaGridProps) {
   if (items.length === 0) return null;
 
   return (
     <div
       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-      style={{ gap: 'var(--space-lg)' }}
+      style={{ gap: "var(--space-md)" }}
     >
-      {items.map((item, index) => {
-        const Component = item.kind === "image" ? ImageTile : YouTubeTile;
-        return (
-          <div
-            key={index}
-            style={{
-              animation: 'entrance-slide-up var(--duration-entrance-slide) var(--ease-out) forwards',
-              opacity: 0,
-              animationDelay: `calc(${index} * var(--stagger-delay))`,
-            }}
-          >
-            <Component item={item} />
-          </div>
-        );
-      })}
+      {items.map((item, index) => (
+        <div
+          key={index}
+          className="anim-on-scroll"
+          style={{ animationDelay: `calc(${index} * var(--stagger-delay))` }}
+        >
+          {item.kind === "image" ? (
+            <ImageTile item={item} weekAccentColor={weekAccentColor} />
+          ) : (
+            <YouTubeTile item={item} weekAccentColor={weekAccentColor} />
+          )}
+        </div>
+      ))}
     </div>
   );
 }

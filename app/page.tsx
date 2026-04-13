@@ -13,10 +13,14 @@ const sections = [
   { id: "members", label: "Members" },
 ];
 
-export default function Page() {
-  // Week accent colors for section dividers
-  const weekAccentColors = ['#d4a574', '#c67c5c', '#8fa89d', '#b8956a', '#6b5442'];
+const WEEK_ACCENT_VARS = [
+  "var(--color-week-1)",
+  "var(--color-week-2)",
+  "var(--color-week-3)",
+  "var(--color-week-4)",
+];
 
+export default function Page() {
   return (
     <LightboxProvider>
       <Navbar sections={sections} />
@@ -28,15 +32,9 @@ export default function Page() {
         {weeks.map((week, index) => (
           <div key={week.id}>
             <WeekSection week={week} index={index} />
-            {/* Section divider with week-specific accent color */}
+            {/* Week section divider — gradient fade using week accent color */}
             {index < weeks.length - 1 && (
-              <div
-                className="h-1 w-full"
-                style={{
-                  backgroundColor: weekAccentColors[index % 5],
-                  transition: 'background-color 200ms ease-out',
-                }}
-              />
+              <div className="week-divider" aria-hidden="true" />
             )}
           </div>
         ))}

@@ -3,24 +3,31 @@ import type { Member } from "@/app/types/content";
 
 type MemberCardProps = {
   member: Member;
+  index?: number;
 };
 
-export function MemberCard({ member }: MemberCardProps) {
+export function MemberCard({ member, index = 0 }: MemberCardProps) {
   return (
     <div
-      className="flex flex-col items-center text-center p-6 rounded-md border-solid border transition-all duration-250 hover:scale-105 hover:shadow-md overflow-hidden"
+      className="member-card anim-on-scroll flex flex-col items-center text-center"
       style={{
-        backgroundColor: 'var(--color-bg-white)',
-        borderColor: 'var(--color-border-subtle)',
-        borderWidth: '1px',
-        borderTopWidth: 'var(--accent-stripe-thickness)',
-        borderTopColor: 'var(--color-primary)',
+        animationDelay: `calc(${index} * var(--stagger-delay))`,
+        backgroundColor: "var(--color-card-bg)",
+        border: "var(--depth-1)",
+        borderRadius: "var(--radius-md)",
+        padding: "var(--card-padding-sm)",
+        boxShadow: "var(--depth-2)",
+        transition: "border-color var(--duration-interaction) ease, box-shadow var(--duration-interaction) ease",
       }}
     >
+      {/* Avatar */}
       <div
-        className="relative w-24 h-24 rounded-full overflow-hidden mb-4"
+        className="relative overflow-hidden mb-4"
         style={{
-          backgroundColor: 'var(--color-border-subtle)',
+          width: "72px",
+          height: "72px",
+          borderRadius: "var(--radius-full)",
+          backgroundColor: "var(--color-gray-100)",
         }}
       >
         {member.avatar ? (
@@ -31,10 +38,16 @@ export function MemberCard({ member }: MemberCardProps) {
             className="object-cover"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center" style={{ backgroundColor: 'var(--color-primary)' }}>
+          <div
+            className="w-full h-full flex items-center justify-center"
+            style={{ backgroundColor: "var(--color-brand-green-light)" }}
+          >
             <span
-              className="text-3xl font-bold"
-              style={{ color: 'var(--color-bg-white)' }}
+              style={{
+                fontSize: "24px",
+                fontWeight: 600,
+                color: "var(--color-brand-green-deep)",
+              }}
               aria-hidden="true"
             >
               {member.name.charAt(0).toUpperCase()}
@@ -42,16 +55,32 @@ export function MemberCard({ member }: MemberCardProps) {
           </div>
         )}
       </div>
+
+      {/* Name */}
       <h3
-        className="text-lg font-bold"
-        style={{ color: 'var(--color-text-primary)' }}
+        style={{
+          fontFamily: "var(--font-primary)",
+          fontSize: "var(--type-card-title-size)",
+          fontWeight: "var(--type-card-title-weight)" as React.CSSProperties["fontWeight"],
+          letterSpacing: "var(--type-card-title-ls)",
+          lineHeight: "var(--type-card-title-lh)",
+          color: "var(--color-near-black)",
+          margin: 0,
+        }}
       >
         {member.name}
       </h3>
+
+      {/* Role */}
       {member.role && (
         <p
-          className="mt-1 text-sm font-medium"
-          style={{ color: 'var(--color-text-secondary)' }}
+          style={{
+            fontFamily: "var(--font-primary)",
+            fontSize: "var(--type-caption-size)",
+            fontWeight: 500,
+            color: "var(--color-gray-500)",
+            margin: "4px 0 0",
+          }}
         >
           {member.role}
         </p>

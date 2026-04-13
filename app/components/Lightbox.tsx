@@ -105,42 +105,38 @@ function LightboxModal({
       aria-label={item.alt}
       onClick={onClose}
       style={{
-        backgroundColor: 'rgba(0, 0, 0, 0.6)',
-        animation: 'entrance-fade-in var(--duration-entrance-fade) var(--ease-out) forwards',
+        backgroundColor: "rgba(0,0,0,0.6)",
+        animation: "fade-in var(--duration-entrance-fade) var(--ease-out) both",
       }}
     >
       <div
         className="relative max-w-5xl w-full max-h-[90vh] flex items-center justify-center"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Close button — brand green, hover glow */}
         <button
           ref={closeButtonRef}
           onClick={onClose}
           aria-label="Close lightbox"
-          className="absolute -top-10 right-0 text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-2 rounded transition-all duration-250"
+          className="lightbox-close absolute -top-10 right-0 text-2xl font-bold rounded"
           style={{
-            color: 'var(--color-primary)',
-            outlineColor: 'var(--color-primary)',
-            textShadow: '0 0 8px rgba(45, 155, 107, 0)',
-          } as React.CSSProperties}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.textShadow = '0 0 12px rgba(45, 155, 107, 0.6)';
-            (e.currentTarget as HTMLElement).style.color = 'var(--color-primary-hover)';
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.textShadow = '0 0 8px rgba(45, 155, 107, 0)';
-            (e.currentTarget as HTMLElement).style.color = 'var(--color-primary)';
+            color: "var(--color-brand-green)",
+            background: "none",
+            border: "none",
+            cursor: "pointer",
+            outline: "none",
+            transition: "box-shadow var(--duration-interaction) ease",
           }}
         >
           ✕
         </button>
+        {/* Image container */}
         <div
-          className="relative w-full overflow-hidden animation entrance-scale-in"
+          className="relative w-full overflow-hidden"
           style={{
             aspectRatio: `${item.width} / ${item.height}`,
-            boxShadow: '0 20px 25px rgba(0, 0, 0, 0.3)',
-            borderRadius: 'var(--radius-md)',
-            animation: 'entrance-scale-in var(--duration-entrance-scale) var(--ease-out) forwards',
+            borderRadius: "var(--radius-lg)",
+            animation: "scale-in var(--duration-entrance-scale) var(--ease-out) both",
           }}
         >
           <Image
@@ -152,10 +148,12 @@ function LightboxModal({
         </div>
         {item.caption && (
           <p
-            className="absolute bottom-0 left-0 right-0 text-center text-sm py-2 rounded-b-lg"
+            className="absolute bottom-0 left-0 right-0 text-center py-2"
             style={{
-              backgroundColor: 'rgba(0, 0, 0, 0.6)',
-              color: 'var(--color-neutral-50)',
+              backgroundColor: "rgba(0,0,0,0.6)",
+              color: "#fafafa",
+              fontSize: "var(--type-caption-size)",
+              borderRadius: "0 0 var(--radius-lg) var(--radius-lg)",
             }}
           >
             {item.caption}

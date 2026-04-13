@@ -43,11 +43,11 @@ export function Section({ id, className = "", as: Tag = "section", style, childr
     ? {}
     : revealed
     ? {
-        animation: 'entrance-slide-up var(--duration-entrance-slide) var(--ease-out) forwards',
+        animation: 'fade-in-slide-up var(--duration-entrance-slide) var(--ease-out) both',
       }
     : {
         opacity: 0,
-        transform: 'translateY(20px)',
+        transform: 'translateY(24px)',
       };
 
   return (

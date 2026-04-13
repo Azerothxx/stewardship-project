@@ -1,146 +1,219 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   DESIGN TOKENS — Mintlify-aligned design system
+   Primary: #18E299 brand green, #0d0d0d near-black, #ffffff white
+   ========================================================================== */
+
 :root {
-  /* Primary Warm Earthy Green */
-  --color-primary: #2d9b6b;
-  --color-primary-hover: #2db383;
-  --color-primary-dark: #1f6b4b;
+  /* ------------------------------------------------------------------
+     T-001: Color Palette
+     ------------------------------------------------------------------ */
 
-  /* Week-Specific Accent Colors */
-  --color-week-1: #d4a574;  /* Warm Sand/Ochre */
-  --color-week-2: #c67c5c;  /* Soft Rust/Terracotta */
-  --color-week-3: #8fa89d;  /* Muted Sage */
-  --color-week-4: #b8956a;  /* Warm Clay */
-  --color-week-5: #6b5442;  /* Deep Warm Brown */
+  /* Primary */
+  --color-near-black: #0d0d0d;
+  --color-white: #ffffff;
+  --color-brand-green: #18E299;
+  --color-brand-green-light: #d4fae8;
+  --color-brand-green-deep: #0fa76e;
 
-  /* Warm Text & Neutral Scale */
-  --color-text-primary: #1a1a1a;       /* Warm near-black */
-  --color-text-secondary: #2d2d2d;     /* Warm gray */
-  --color-text-tertiary: #5a5a5a;      /* Warm medium gray */
-  --color-text-muted: #8a8a8a;         /* Warm light gray */
+  /* Week-Specific Accent Colors (4 weeks) */
+  --color-week-1: #d4a574;  /* Ochre */
+  --color-week-2: #c67c5c;  /* Rust */
+  --color-week-3: #8fa89d;  /* Sage */
+  --color-week-4: #b8956a;  /* Clay */
 
-  /* Warm Surfaces & Backgrounds */
-  --color-bg-white: #ffffff;           /* Pure white */
-  --color-bg-warm-light: #fafaf8;      /* Off-white warm */
-  --color-bg-warm-linen: #f5f4f1;      /* Warm linen tint */
-
-  /* Warm Borders */
-  --color-border-subtle: #c4c4c4;      /* Warm subtle gray */
-  --color-border-medium: #a0a0a0;      /* Warm medium gray */
-
-  /* Legacy green scale (deprecated, kept for backward compatibility during transition) */
-  --color-green-50: #fafaf8;
-  --color-green-100: #f5f4f1;
-  --color-green-200: #c4c4c4;
-  --color-green-400: #2d9b6b;
-  --color-green-600: #2d9b6b;
-  --color-green-700: #1f6b4b;
-  --color-green-800: #166534;
-  --color-green-900: #14532D;
-
-  /* Complementary Accents (semantic) */
-  --color-success-500: #4caf50;
-  --color-warning-500: #ff9800;
-  --color-error-500: #f44336;
-
-  /* Neutral Scale (warm-tinted, legacy for compatibility) */
-  --color-neutral-50: #fafaf8;
-  --color-neutral-100: #f5f4f1;
-  --color-neutral-200: #c4c4c4;
-  --color-neutral-300: #a0a0a0;
-  --color-neutral-400: #8a8a8a;
-  --color-neutral-500: #5a5a5a;
-  --color-neutral-600: #2d2d2d;
-  --color-neutral-700: #1a1a1a;
-  --color-neutral-900: #1a1a1a;
-  --color-neutral-950: #0a0a0a;
+  /* Neutral Scale */
+  --color-gray-900: #0d0d0d;
+  --color-gray-700: #333333;
+  --color-gray-500: #666666;
+  --color-gray-400: #888888;
+  --color-gray-200: #e5e5e5;
+  --color-gray-100: #f5f5f5;
+  --color-gray-50:  #fafafa;
 
   /* Semantic Colors */
-  --color-success-500: #10B981;
-  --color-success-700: #047857;
-  --color-warning-500: #F97316;
-  --color-warning-700: #C2410C;
-  --color-error-500: #EF4444;
-  --color-error-700: #B91C1C;
+  --color-success: #4caf50;
+  --color-warning: #ff9800;
+  --color-error:   #f44336;
 
-  /* Spacing Scale (8px base) */
+  /* Interactive */
+  --color-link:       #0d0d0d;
+  --color-link-hover: #18E299;
+  --color-focus-ring: #18E299;
+
+  /* Surfaces */
+  --color-card-bg:       #ffffff;
+  --color-border-subtle: rgba(0, 0, 0, 0.05);
+  --color-border-medium: rgba(0, 0, 0, 0.08);
+
+  /* Legacy aliases (components still referencing old vars) */
+  --color-primary:        #18E299;
+  --color-primary-hover:  #0fa76e;
+  --color-text-primary:   #0d0d0d;
+  --color-text-secondary: #333333;
+  --color-text-tertiary:  #666666;
+  --color-text-muted:     #888888;
+  --color-bg-white:       #ffffff;
+  --color-bg-warm-light:  #ffffff;   /* no warm tints — all white */
+  --color-bg-warm-linen:  #ffffff;
+
+  /* ------------------------------------------------------------------
+     T-002: Typography Scale
+     ------------------------------------------------------------------ */
+
+  /* Font families */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'Geist Mono', 'JetBrains Mono', monospace;
+
+  /* Type roles */
+  --type-display-hero-size:    64px;
+  --type-display-hero-weight:  600;
+  --type-display-hero-lh:      1.15;
+  --type-display-hero-ls:      -1.28px;
+
+  --type-section-heading-size:   40px;
+  --type-section-heading-weight: 600;
+  --type-section-heading-lh:     1.10;
+  --type-section-heading-ls:     -0.8px;
+
+  --type-subheading-size:   24px;
+  --type-subheading-weight: 500;
+  --type-subheading-lh:     1.30;
+  --type-subheading-ls:     -0.24px;
+
+  --type-card-title-size:   20px;
+  --type-card-title-weight: 600;
+  --type-card-title-lh:     1.30;
+  --type-card-title-ls:     -0.2px;
+
+  --type-body-large-size:   18px;
+  --type-body-large-weight: 400;
+  --type-body-large-lh:     1.50;
+
+  --type-body-size:   16px;
+  --type-body-weight: 400;
+  --type-body-lh:     1.50;
+
+  --type-body-medium-size:   16px;
+  --type-body-medium-weight: 500;
+  --type-body-medium-lh:     1.50;
+
+  --type-button-size:   15px;
+  --type-button-weight: 500;
+
+  --type-link-size:   14px;
+  --type-link-weight: 500;
+
+  --type-caption-size:   14px;
+  --type-caption-weight: 400;
+
+  --type-label-size:   13px;
+  --type-label-weight: 500;
+  --type-label-ls:     0.65px;
+
+  --type-mono-size:   12px;
+  --type-mono-weight: 500;
+  --type-mono-ls:     0.6px;
+
+  /* ------------------------------------------------------------------
+     T-003: Spacing and Layout Tokens
+     ------------------------------------------------------------------ */
+
+  /* 8px base grid */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Semantic aliases */
   --space-2xs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 32px;
+  --space-xs:  8px;
+  --space-sm:  12px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
   --space-2xl: 48px;
   --space-3xl: 64px;
   --space-4xl: 96px;
 
-  /* Legacy spacing (backward compatibility) */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-8: 32px;
-  --space-12: 48px;
-  --space-16: 64px;
+  /* Layout constants */
+  --content-max-width:       1200px;
+  --nav-height:              60px;
+  --section-padding-desktop: 96px;
+  --section-padding-mobile:  48px;
+  --card-padding-sm:         24px;
+  --card-padding-lg:         32px;
+  --h-padding-desktop:       32px;
+  --h-padding-mobile:        24px;
+  --footer-padding-desktop:  48px;
+  --footer-padding-mobile:   48px;
 
-  /* Border Radius Scale */
-  --radius-xs: 4px;
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  /* Border radius scale */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   16px;
+  --radius-lg:   24px;
   --radius-full: 9999px;
 
-  /* Card Accent Stripe */
-  --accent-stripe-thickness: 4px;
+  /* ------------------------------------------------------------------
+     T-004: Depth System
+     Level 0: flat — no border, no shadow
+     Level 1: subtle border
+     Level 1b: interactive border
+     Level 2: card shadow
+     Level 2b: button micro-depth
+     ------------------------------------------------------------------ */
 
-  /* Layout */
-  --content-max-width: 1200px;
-  --nav-height: 60px;
-  --section-padding-desktop: 64px;
-  --section-padding-mobile: 48px;
-  --footer-padding-mobile: 32px;
-  --footer-padding-desktop: 48px;
+  --depth-0:   none;
+  --depth-1:   1px solid rgba(0, 0, 0, 0.05);
+  --depth-1b:  1px solid rgba(0, 0, 0, 0.08);
+  --depth-2:   rgba(0, 0, 0, 0.03) 0px 2px 4px;
+  --depth-2b:  rgba(0, 0, 0, 0.06) 0px 1px 2px;
 
-  /* Breakpoints */
-  --breakpoint-small: 768px;
-  --breakpoint-medium: 1024px;
-  --breakpoint-large: 1280px;
+  /* ------------------------------------------------------------------
+     T-005: Animation Library
+     ------------------------------------------------------------------ */
 
-  /* Animation Durations */
-  --duration-entrance-fade: 250ms;
+  /* Durations */
+  --duration-entrance-fade:  250ms;
   --duration-entrance-slide: 300ms;
   --duration-entrance-scale: 300ms;
-  --duration-interaction: 200ms;
-  --duration-interaction-long: 250ms;
+  --duration-interaction:    200ms;
+  --duration-interaction-lg: 250ms;
 
-  /* Animation Easing */
-  --ease-out: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  /* Easing */
+  --ease-out:    ease-out;
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* Stagger & Scroll */
-  --stagger-delay: 50ms;
+  /* Stagger */
+  --stagger-delay:    50ms;
   --stagger-delay-lg: 80ms;
 
-  /* Legacy fallbacks */
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ------------------------------------------------------------------
+     Breakpoints (reference only — use Tailwind breakpoints in JSX)
+     ------------------------------------------------------------------ */
+  --breakpoint-sm: 768px;
+  --breakpoint-md: 1024px;
+  --breakpoint-lg: 1280px;
 }
 
+/* Tailwind theme bridge */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-near-black);
+  --font-sans: var(--font-primary);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ==========================================================================
+   BASE STYLES
+   ========================================================================== */
 
 html {
   scroll-behavior: smooth;
@@ -150,83 +223,364 @@ html {
 }
 
 body {
-  background-color: var(--color-bg-white);
-  color: var(--color-text-primary);
+  background-color: var(--color-white);
+  color: var(--color-near-black);
+  font-family: var(--font-primary);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-lh);
 }
+
+/* ==========================================================================
+   T-005: ANIMATION KEYFRAMES
+   ========================================================================== */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fade-in-slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes chevron-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+/* ==========================================================================
+   T-005: ANIMATION PRESET CLASSES
+   ========================================================================== */
+
+.anim-fade-in {
+  animation: fade-in var(--duration-entrance-fade) var(--ease-out) both;
+}
+
+.anim-fade-in-slide-up {
+  animation: fade-in-slide-up var(--duration-entrance-slide) var(--ease-out) both;
+}
+
+.anim-scale-in {
+  animation: scale-in var(--duration-entrance-scale) var(--ease-out) both;
+}
+
+/* Stagger helpers */
+.anim-delay-1 { animation-delay: calc(var(--stagger-delay) * 1); }
+.anim-delay-2 { animation-delay: calc(var(--stagger-delay) * 2); }
+.anim-delay-3 { animation-delay: calc(var(--stagger-delay) * 3); }
+.anim-delay-4 { animation-delay: calc(var(--stagger-delay) * 4); }
+.anim-delay-5 { animation-delay: calc(var(--stagger-delay) * 5); }
+
+/* Scroll-triggered: items start hidden, JS adds .is-visible */
+.anim-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--duration-entrance-slide) var(--ease-out),
+    transform var(--duration-entrance-slide) var(--ease-out);
+}
+
+.anim-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   T-005: REDUCED MOTION OVERRIDES
+   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-}
-
-/* Entrance Animations */
-@keyframes entrance-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes entrance-slide-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes entrance-scale-in {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Interaction Animations */
-@keyframes interaction-hover-lift {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-2px);
-  }
-}
-
-@keyframes interaction-hover-scale {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.05);
-  }
-}
-
-/* Reduced Motion: disable all animations */
-@media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .anim-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
-/* Responsive Section Padding Utility */
+/* ==========================================================================
+   T-006: BUTTON DESIGN PATTERNS
+   ========================================================================== */
+
+/* Primary — dark pill */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-near-black);
+  color: var(--color-white);
+  font-size: var(--type-button-size);
+  font-weight: var(--type-button-weight);
+  padding: 8px 24px;
+  border-radius: var(--radius-full);
+  border: none;
+  box-shadow: var(--depth-2b);
+  cursor: pointer;
+  transition: opacity var(--duration-interaction) ease;
+  text-decoration: none;
+}
+.btn-primary:hover { opacity: 0.9; }
+
+/* Ghost — white pill with border */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-white);
+  color: var(--color-near-black);
+  font-size: var(--type-button-size);
+  font-weight: var(--type-button-weight);
+  padding: 4.5px 12px;
+  border-radius: var(--radius-full);
+  border: var(--depth-1b);
+  cursor: pointer;
+  transition: opacity var(--duration-interaction) ease;
+  text-decoration: none;
+}
+.btn-ghost:hover { opacity: 0.9; }
+
+/* Transparent / Nav — no bg, rounded */
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  color: var(--color-near-black);
+  font-size: var(--type-button-size);
+  font-weight: var(--type-button-weight);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: color var(--duration-interaction) ease;
+  text-decoration: none;
+}
+.btn-nav:hover { color: var(--color-brand-green); }
+
+/* Brand Accent — green pill */
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-brand-green);
+  color: var(--color-near-black);
+  font-size: var(--type-button-size);
+  font-weight: var(--type-button-weight);
+  padding: 8px 24px;
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  transition: opacity var(--duration-interaction) ease;
+  text-decoration: none;
+}
+.btn-accent:hover { opacity: 0.9; }
+
+/* ==========================================================================
+   T-007: CARD DESIGN PATTERNS
+   ========================================================================== */
+
+/* Standard card */
+.card {
+  background-color: var(--color-card-bg);
+  border: var(--depth-1);
+  border-radius: var(--radius-md);
+  padding: var(--card-padding-sm);
+  box-shadow: var(--depth-2);
+  transition: border-color var(--duration-interaction) ease;
+}
+.card:hover {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Featured card */
+.card-featured {
+  background-color: var(--color-card-bg);
+  border: var(--depth-1);
+  border-radius: var(--radius-lg);
+  padding: var(--card-padding-lg);
+}
+
+/* ==========================================================================
+   T-024/025: MEDIA TILE CSS HOVER (week-accent border + scale + caption)
+   ========================================================================== */
+
+.image-tile:hover,
+.youtube-tile-btn:hover {
+  border-color: var(--week-accent, var(--color-brand-green)) !important;
+  transform: scale(1.05);
+  transition:
+    transform var(--duration-interaction-lg) var(--ease-out),
+    border-color var(--duration-interaction) ease;
+}
+
+.image-tile:focus-visible,
+.youtube-tile-btn:focus-visible {
+  outline: 2px solid var(--color-brand-green);
+  outline-offset: 2px;
+}
+
+.image-tile:hover .image-tile-caption {
+  transform: translateY(0) !important;
+}
+
+.youtube-tile-btn:hover .youtube-play-btn {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.image-tile:hover img,
+.youtube-tile-btn:hover img {
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   T-026: LIGHTBOX CLOSE BUTTON HOVER GLOW
+   ========================================================================== */
+
+.lightbox-close:hover {
+  box-shadow: 0 0 12px rgba(24, 226, 153, 0.5);
+  color: var(--color-brand-green-deep) !important;
+}
+
+.lightbox-close:focus-visible {
+  outline: 2px solid var(--color-brand-green);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   T-022: WEEK ENTRY CARD — accent stripe + hover border
+   ========================================================================== */
+
+.week-card {
+  background-color: var(--color-card-bg);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-top: 4px solid var(--week-accent, var(--color-brand-green));
+  border-radius: var(--radius-md);
+  padding: var(--card-padding-sm);
+  box-shadow: var(--depth-2);
+  transition: border-color var(--duration-interaction) ease;
+}
+
+.week-card:hover {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================================================
+   T-017: WEEK SECTION DIVIDERS
+   ========================================================================== */
+
+/* Visual separation between week sections via top border on each section */
+.week-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(0,0,0,0.06), transparent);
+  margin: 0 auto;
+  max-width: var(--content-max-width);
+}
+
+/* ==========================================================================
+   T-023: MEMBER CARD HOVER
+   ========================================================================== */
+
+.member-card:hover {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: rgba(0,0,0,0.06) 0px 4px 12px !important;
+  transform: translateY(-2px);
+}
+
+.member-card {
+  transition:
+    border-color var(--duration-interaction) ease,
+    box-shadow var(--duration-interaction) ease,
+    transform var(--duration-interaction) ease;
+}
+
+/* ==========================================================================
+   T-016: MEMBERS GRID — 5-column responsive
+   ========================================================================== */
+
+.members-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(1, 1fr);
+}
+
+@media (min-width: 480px) {
+  .members-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .members-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .members-grid { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* ==========================================================================
+   T-014: FOOTER LINK HOVER
+   ========================================================================== */
+
+.footer-link:hover {
+  color: var(--color-brand-green) !important;
+}
+
+/* ==========================================================================
+   T-020: NAVBAR LINK CSS-ONLY HOVER
+   ========================================================================== */
+
+.nav-link:hover:not([data-active="true"]) {
+  color: var(--color-brand-green) !important;
+}
+
+/* ==========================================================================
+   T-010: NAVBAR SCROLLBAR FIX
+   ========================================================================== */
+
+/* Hide scrollbar globally on nav elements */
+nav,
+.nav-links {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* IE/Edge */
+}
+nav::-webkit-scrollbar,
+.nav-links::-webkit-scrollbar {
+  display: none;                  /* Chrome / Safari */
+}
+
+/* ==========================================================================
+   LAYOUT UTILITIES
+   ========================================================================== */
+
+.section-padding {
+  padding-top: var(--section-padding-mobile);
+  padding-bottom: var(--section-padding-mobile);
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: var(--section-padding-desktop);
+    padding-bottom: var(--section-padding-desktop);
+  }
+}
+
+/* Legacy class kept for any existing usage */
 .section-padding-responsive {
   padding-top: var(--section-padding-mobile);
   padding-bottom: var(--section-padding-mobile);
@@ -234,19 +588,11 @@ body {
 
 @media (min-width: 768px) {
   .section-padding-responsive {
-    padding-top: 80px;
-    padding-bottom: 80px;
+    padding-top: var(--section-padding-desktop);
+    padding-bottom: var(--section-padding-desktop);
   }
 }
 
-@media (min-width: 1024px) {
-  .section-padding-responsive {
-    padding-top: var(--space-4xl);
-    padding-bottom: var(--space-4xl);
-  }
-}
-
-/* Responsive Footer Padding Utility */
 .footer-padding-responsive {
   padding-top: var(--footer-padding-mobile);
   padding-bottom: var(--footer-padding-mobile);
@@ -256,5 +602,17 @@ body {
   .footer-padding-responsive {
     padding-top: var(--footer-padding-desktop);
     padding-bottom: var(--footer-padding-desktop);
+  }
+}
+
+.content-width {
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--h-padding-mobile);
+}
+
+@media (min-width: 768px) {
+  .content-width {
+    padding-inline: var(--h-padding-desktop);
   }
 }

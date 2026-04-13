@@ -94,4 +94,35 @@ export const weeks: Week[] = [
       },
     ],
   },
+  {
+    id: "week-4",
+    label: "Week 4",
+    title: "Showcase & Reflection",
+    description:
+      "The final week brought everything together — a public showcase of the completed project, community feedback, and team reflections on the journey.",
+    media: [
+      {
+        kind: "image",
+        src: "/placeholders/week-4-a.jpg",
+        alt: "Team presenting the completed project to stakeholders",
+        width: 800,
+        height: 600,
+        caption: "Final project showcase",
+      },
+      {
+        kind: "youtube",
+        videoId: "dQw4w9WgXcQ",
+        title: "Week 4 — Final Showcase",
+        caption: "Full recording of the showcase presentation",
+      },
+      {
+        kind: "image",
+        src: "/placeholders/week-4-b.jpg",
+        alt: "Team gathered for a group photo after the showcase",
+        width: 800,
+        height: 600,
+        caption: "Team celebration after a successful showcase",
+      },
+    ],
+  },
 ];
