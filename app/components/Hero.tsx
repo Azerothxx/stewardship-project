@@ -11,31 +11,32 @@ export function Hero({ title, tagline }: HeroProps) {
       id="hero"
       className="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 w-full"
       style={{
-        backgroundImage: 'linear-gradient(135deg, var(--color-green-600) 0%, var(--color-green-700) 100%)',
+        background: 'var(--color-bg-white)',
+        backgroundImage: 'radial-gradient(circle at 20% 30%, rgba(45, 155, 107, 0.08) 0%, transparent 40%)',
       }}
     >
       <div className="max-w-3xl text-center">
         <p
           className="text-sm font-semibold uppercase tracking-widest mb-4"
-          style={{ color: 'var(--color-amber-300)' }}
+          style={{ color: 'var(--color-primary)' }}
         >
           Weekly Progress Log
         </p>
         <h1
           className="text-5xl sm:text-6xl font-bold leading-tight mb-6"
-          style={{ color: 'var(--color-neutral-50)' }}
+          style={{ color: 'var(--color-text-primary)', letterSpacing: '-1.28px' }}
         >
           {title}
         </h1>
         <p
           className="text-xl mb-12"
-          style={{ color: 'var(--color-neutral-50)' }}
+          style={{ color: 'var(--color-text-secondary)' }}
         >
           {tagline}
         </p>
         <div
-          className="flex items-center justify-center gap-2 text-sm"
-          style={{ color: 'var(--color-neutral-200)' }}
+          className="flex items-center justify-center gap-2 text-sm transition-colors duration-200"
+          style={{ color: 'var(--color-text-tertiary)' }}
         >
           <svg
             className="w-4 h-4"
