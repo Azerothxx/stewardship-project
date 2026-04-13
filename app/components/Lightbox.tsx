@@ -105,7 +105,7 @@ function LightboxModal({
       aria-label={item.alt}
       onClick={onClose}
       style={{
-        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        backgroundColor: 'rgba(0, 0, 0, 0.6)',
         animation: 'entrance-fade-in var(--duration-entrance-fade) var(--ease-out) forwards',
       }}
     >
@@ -117,24 +117,30 @@ function LightboxModal({
           ref={closeButtonRef}
           onClick={onClose}
           aria-label="Close lightbox"
-          className="absolute -top-10 right-0 text-2xl font-bold focus:outline-none focus:ring-2 rounded"
+          className="absolute -top-10 right-0 text-2xl font-bold focus-visible:outline-2 focus-visible:outline-offset-2 rounded transition-all duration-250"
           style={{
-            color: 'var(--color-neutral-50)',
-          }}
+            color: 'var(--color-primary)',
+            outlineColor: 'var(--color-primary)',
+            textShadow: '0 0 8px rgba(45, 155, 107, 0)',
+          } as React.CSSProperties}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.color = 'var(--color-neutral-200)';
+            (e.currentTarget as HTMLElement).style.textShadow = '0 0 12px rgba(45, 155, 107, 0.6)';
+            (e.currentTarget as HTMLElement).style.color = 'var(--color-primary-hover)';
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.color = 'var(--color-neutral-50)';
+            (e.currentTarget as HTMLElement).style.textShadow = '0 0 8px rgba(45, 155, 107, 0)';
+            (e.currentTarget as HTMLElement).style.color = 'var(--color-primary)';
           }}
         >
           ✕
         </button>
         <div
-          className="relative w-full rounded-lg overflow-hidden"
+          className="relative w-full overflow-hidden animation entrance-scale-in"
           style={{
             aspectRatio: `${item.width} / ${item.height}`,
             boxShadow: '0 20px 25px rgba(0, 0, 0, 0.3)',
+            borderRadius: 'var(--radius-md)',
+            animation: 'entrance-scale-in var(--duration-entrance-scale) var(--ease-out) forwards',
           }}
         >
           <Image
