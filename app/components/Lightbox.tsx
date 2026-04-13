@@ -118,7 +118,7 @@ function LightboxModal({
           ref={closeButtonRef}
           onClick={onClose}
           aria-label="Close lightbox"
-          className="lightbox-close absolute -top-10 right-0 text-2xl font-bold rounded"
+          className="lightbox-close absolute -top-10 right-0 text-2xl font-medium rounded"
           style={{
             color: "var(--color-brand-green)",
             background: "none",
