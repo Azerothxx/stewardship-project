@@ -1,5 +1,8 @@
+"use client";
+
 import { Section } from "@/app/components/Section";
 import { MemberCard } from "@/app/components/MemberCard";
+import { useScrollReveal } from "@/app/hooks/useScrollReveal";
 import type { Member } from "@/app/types/content";
 
 type MembersSectionProps = {
@@ -7,6 +10,8 @@ type MembersSectionProps = {
 };
 
 export function MembersSection({ members }: MembersSectionProps) {
+  const gridRef = useScrollReveal<HTMLDivElement>();
+
   return (
     <Section
       id="members"
@@ -47,7 +52,7 @@ export function MembersSection({ members }: MembersSectionProps) {
           </p>
         </div>
 
-        <div className="members-grid">
+        <div ref={gridRef} className="members-grid">
           {members.map((member, index) => (
             <MemberCard key={member.id} member={member} index={index} />
           ))}
