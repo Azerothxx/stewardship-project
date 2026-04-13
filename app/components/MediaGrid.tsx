@@ -12,7 +12,10 @@ export function MediaGrid({ items }: MediaGridProps) {
   if (items.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+      style={{ gap: 'var(--space-4)' }}
+    >
       {items.map((item, index) => {
         if (item.kind === "image") {
           return <ImageTile key={index} item={item} />;

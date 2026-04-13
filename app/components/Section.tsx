@@ -7,10 +7,11 @@ type SectionProps = {
   id: string;
   className?: string;
   as?: "section" | "div";
+  style?: React.CSSProperties;
   children: ReactNode;
 };
 
-export function Section({ id, className = "", as: Tag = "section", children }: SectionProps) {
+export function Section({ id, className = "", as: Tag = "section", style, children }: SectionProps) {
   const reducedMotion = useReducedMotion();
   const [intersected, setIntersected] = useState(false);
   const ref = useRef<HTMLElement | null>(null);
@@ -38,17 +39,23 @@ export function Section({ id, className = "", as: Tag = "section", children }: S
     return () => observer.disconnect();
   }, [reducedMotion]);
 
-  const animationClasses = reducedMotion
-    ? ""
+  const animationStyles = reducedMotion
+    ? {}
     : revealed
-    ? "opacity-100 translate-y-0 transition-all duration-700 ease-out"
-    : "opacity-0 translate-y-8";
+    ? {
+        animation: 'entrance-slide-up var(--duration-entrance-slide) var(--ease-out) forwards',
+      }
+    : {
+        opacity: 0,
+        transform: 'translateY(20px)',
+      };
 
   return (
     <Tag
       id={id}
       ref={ref as React.RefObject<HTMLElement & HTMLDivElement>}
-      className={`${animationClasses} ${className}`.trim()}
+      className={className}
+      style={{ ...style, ...animationStyles }}
     >
       {children}
     </Tag>

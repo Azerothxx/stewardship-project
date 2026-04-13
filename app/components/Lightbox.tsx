@@ -99,11 +99,15 @@ function LightboxModal({
   return createPortal(
     <div
       ref={dialogRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-label={item.alt}
       onClick={onClose}
+      style={{
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        animation: 'entrance-fade-in var(--duration-entrance-fade) var(--ease-out) forwards',
+      }}
     >
       <div
         className="relative max-w-5xl w-full max-h-[90vh] flex items-center justify-center"
@@ -113,20 +117,41 @@ function LightboxModal({
           ref={closeButtonRef}
           onClick={onClose}
           aria-label="Close lightbox"
-          className="absolute -top-10 right-0 text-white text-2xl font-bold hover:text-gray-300 focus:outline-none focus:ring-2 focus:ring-white rounded"
+          className="absolute -top-10 right-0 text-2xl font-bold focus:outline-none focus:ring-2 rounded"
+          style={{
+            color: 'var(--color-neutral-50)',
+          }}
+          onMouseEnter={(e) => {
+            (e.currentTarget as HTMLElement).style.color = 'var(--color-neutral-200)';
+          }}
+          onMouseLeave={(e) => {
+            (e.currentTarget as HTMLElement).style.color = 'var(--color-neutral-50)';
+          }}
         >
           ✕
         </button>
-        <div className="relative w-full" style={{ aspectRatio: `${item.width} / ${item.height}` }}>
+        <div
+          className="relative w-full rounded-lg overflow-hidden"
+          style={{
+            aspectRatio: `${item.width} / ${item.height}`,
+            boxShadow: '0 20px 25px rgba(0, 0, 0, 0.3)',
+          }}
+        >
           <Image
             src={item.src}
             alt={item.alt}
             fill
-            className="object-contain rounded-lg"
+            className="object-contain"
           />
         </div>
         {item.caption && (
-          <p className="absolute bottom-0 left-0 right-0 text-center text-white text-sm bg-black/50 py-2 rounded-b-lg">
+          <p
+            className="absolute bottom-0 left-0 right-0 text-center text-sm py-2 rounded-b-lg"
+            style={{
+              backgroundColor: 'rgba(0, 0, 0, 0.6)',
+              color: 'var(--color-neutral-50)',
+            }}
+          >
             {item.caption}
           </p>
         )}

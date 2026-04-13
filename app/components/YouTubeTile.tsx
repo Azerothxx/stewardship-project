@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useReducedMotion } from "@/app/hooks/useReducedMotion";
 import type { YouTubeMediaItem } from "@/app/types/content";
 
 type YouTubeTileProps = {
@@ -9,6 +10,7 @@ type YouTubeTileProps = {
 
 export function YouTubeTile({ item }: YouTubeTileProps) {
   const [playing, setPlaying] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (!playing) return;
@@ -39,7 +41,8 @@ export function YouTubeTile({ item }: YouTubeTileProps) {
         type="button"
         onClick={() => setPlaying(true)}
         aria-label={`Play video: ${item.title}`}
-        className="group relative h-full w-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded-lg"
+        className="group relative h-full w-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2"
+        style={{ outlineColor: 'var(--color-green-600)' } as React.CSSProperties}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -48,10 +51,44 @@ export function YouTubeTile({ item }: YouTubeTileProps) {
           onError={(e) => {
             (e.currentTarget as HTMLImageElement).src = "/placeholders/yt-fallback.jpg";
           }}
-          className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+          className="h-full w-full object-cover transition-transform"
+          style={{
+            transitionDuration: 'var(--duration-interaction)',
+          }}
         />
-        <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors duration-300 group-hover:bg-black/30">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-red-600 shadow-lg transition-transform duration-300 group-hover:scale-110">
+        <div
+          className="absolute inset-0 flex items-center justify-center transition-colors"
+          style={{
+            backgroundColor: 'rgba(0, 0, 0, 0.2)',
+            transitionDuration: 'var(--duration-interaction)',
+          }}
+          onMouseEnter={(e) => {
+            if (!reducedMotion) {
+              (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(0, 0, 0, 0.3)';
+              const playButton = e.currentTarget.querySelector('[data-play-button]') as HTMLElement;
+              if (playButton) {
+                playButton.style.transform = 'scale(1.1)';
+              }
+            }
+          }}
+          onMouseLeave={(e) => {
+            if (!reducedMotion) {
+              (e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(0, 0, 0, 0.2)';
+              const playButton = e.currentTarget.querySelector('[data-play-button]') as HTMLElement;
+              if (playButton) {
+                playButton.style.transform = 'scale(1)';
+              }
+            }
+          }}
+        >
+          <div
+            data-play-button="true"
+            className="flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-transform"
+            style={{
+              backgroundColor: 'var(--color-green-600)',
+              transitionDuration: 'var(--duration-interaction)',
+            }}
+          >
             <svg
               className="ml-1 h-6 w-6 text-white"
               viewBox="0 0 24 24"
@@ -63,7 +100,13 @@ export function YouTubeTile({ item }: YouTubeTileProps) {
           </div>
         </div>
         {item.caption && (
-          <div className="absolute inset-x-0 bottom-0 bg-black/60 px-3 py-2 text-sm text-white">
+          <div
+            className="absolute inset-x-0 bottom-0 px-3 py-2 text-sm"
+            style={{
+              backgroundColor: 'rgba(0, 0, 0, 0.6)',
+              color: 'var(--color-neutral-50)',
+            }}
+          >
             {item.caption}
           </div>
         )}
