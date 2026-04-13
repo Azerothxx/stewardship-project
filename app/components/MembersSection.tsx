@@ -10,7 +10,7 @@ export function MembersSection({ members }: MembersSectionProps) {
   return (
     <Section
       id="members"
-      className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
+      className="section-padding-responsive px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full"
       style={{ backgroundColor: 'var(--color-bg-warm-light)' }}
     >
       <div className="mb-12">

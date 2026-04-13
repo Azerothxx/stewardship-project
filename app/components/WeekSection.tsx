@@ -25,7 +25,7 @@ export function WeekSection({ week, index = 0 }: WeekSectionProps) {
   return (
     <Section
       id={week.id}
-      className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full transition-colors duration-200"
+      className="section-padding-responsive px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full transition-colors duration-200"
       style={{ backgroundColor: bgColor }}
     >
       <div

@@ -223,3 +223,23 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Responsive Section Padding Utility */
+.section-padding-responsive {
+  padding-top: var(--section-padding-mobile);
+  padding-bottom: var(--section-padding-mobile);
+}
+
+@media (min-width: 768px) {
+  .section-padding-responsive {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding-responsive {
+    padding-top: var(--space-4xl);
+    padding-bottom: var(--space-4xl);
+  }
+}
