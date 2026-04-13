@@ -17,10 +17,19 @@ export function MediaGrid({ items }: MediaGridProps) {
       style={{ gap: 'var(--space-lg)' }}
     >
       {items.map((item, index) => {
-        if (item.kind === "image") {
-          return <ImageTile key={index} item={item} />;
-        }
-        return <YouTubeTile key={index} item={item} />;
+        const Component = item.kind === "image" ? ImageTile : YouTubeTile;
+        return (
+          <div
+            key={index}
+            style={{
+              animation: 'entrance-slide-up var(--duration-entrance-slide) var(--ease-out) forwards',
+              opacity: 0,
+              animationDelay: `calc(${index} * var(--stagger-delay))`,
+            }}
+          >
+            <Component item={item} />
+          </div>
+        );
       })}
     </div>
   );
