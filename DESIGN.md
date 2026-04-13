@@ -394,6 +394,105 @@ When `prefers-reduced-motion: reduce` is detected:
 - Duration: 400–600ms
 - Easing: `ease-in-out`
 
+## 11. Component Token Mapping
+
+This section maps design tokens to specific component roles across the application. Each mapping specifies the visual treatment and token values for that component.
+
+### Navbar
+- **Background**: White (#ffffff) with backdrop-filter: blur(12px)
+- **Brand/Title Text**: Heading typography token, weight 500, color #1a1a1a
+- **Inactive Link Text**: Body Medium typography token (16px, weight 500), color #2d2d2d
+- **Active Link Text**: Body Medium typography token, color #2d9b6b (primary accent)
+- **Active Indicator**: Underline (2px) or weight shift, color #2d9b6b
+- **Hover State**: Transition to #2d9b6b in 200–250ms
+- **Border**: Bottom border 1px, warm gray (#c4c4c4 or similar)
+- **Padding**: Horizontal 32px (desktop), 24px (mobile); vertical 12px (implicit from 60px height)
+- **Height**: 60px
+
+### Hero Section
+- **Background**: White (#ffffff) with optional soft warm gradient wash
+- **Title**: Display Hero typography (64px, weight 700), color #1a1a1a, letter-spacing -1.28px
+- **Subtitle**: Body Large typography (18px, weight 400), color #2d2d2d
+- **Primary CTA Button**: Warm Green (#2d9b6b), full-pill (9999px), 8px 24px padding, hover-glow animation
+- **Secondary CTA Button** (if present): White background, 2px solid #2d9b6b border, full-pill, weight 500, hover transition to green
+- **Padding**: 96px vertical (top), 64px vertical (bottom)
+- **Animation**: Fade-in-slide-up 300ms on page load
+
+### Week Entry Card
+- **Background**: White (#ffffff)
+- **Border**: 1px, warm gray (#c4c4c4)
+- **Border Radius**: 16px
+- **Top-Accent Stripe**: 4px thickness, week-specific color:
+  - Week 1: #d4a574 (ochre)
+  - Week 2: #c67c5c (rust)
+  - Week 3: #8fa89d (sage)
+  - Week 4: #b8956a (clay)
+  - Week 5: #6b5442 (brown)
+- **Padding**: 24px (consistent spacing token)
+- **Label Text**: 12px, weight 500, color #666666 or secondary gray
+- **Heading Text**: 20px, weight 700, color #1a1a1a, letter-spacing -0.2px
+- **Body Text**: 16px, weight 400, color #2d2d2d
+- **Hover State**: Scale 1.05, border color shifts to week accent, transition 200–250ms
+- **Animation**: Fade-in-slide-up 300ms with stagger delay (50–80ms between cards)
+
+### Member Profile Card
+- **Background**: White (#ffffff)
+- **Border**: 1px, warm gray (#c4c4c4)
+- **Border Radius**: 16px
+- **Top-Accent Stripe**: 4px thickness, primary accent color #2d9b6b
+- **Padding**: 24px
+- **Avatar**: Circular or rounded image
+- **Name Text**: 20px, weight 700, color #1a1a1a
+- **Role Text** (if present): 14px, weight 400, color #2d2d2d
+- **Hover State**: Scale 1.05, border color shifts to primary accent, transition 200–250ms
+- **Animation**: Fade-in-slide-up 300ms with stagger delay (50–80ms between cards)
+- **Template**: Identical across all 5 members (no variation)
+
+### Media Grid Tile
+- **Background**: Transparent (inherits section background)
+- **Border Radius**: 16px–24px (consistent with media grid aesthetic)
+- **Resting State**: Subtle border or shadow from design system
+- **Hover State**: Scale 1.05, border color shifts to primary accent (#2d9b6b) or parent week accent, transition 200–250ms
+- **Focus Indicator**: Visible outline (WCAG AA), color #2d9b6b
+
+### Image Tile (within Media Grid)
+- **Caption**: 14px, weight 400, color #2d2d2d (when present)
+- **Hover Animation**: Scale 1.05, 200–250ms
+- **Focus**: WCAG AA visible indicator
+
+### YouTube Tile (within Media Grid)
+- **Play Button Overlay**: Primary accent color #2d9b6b, semi-transparent background for contrast against thumbnail
+- **Hover Animation**: Scale 1.05, border color to #2d9b6b, 200–250ms
+- **Focus**: WCAG AA visible indicator
+
+### Lightbox Modal
+- **Backdrop**: Semi-transparent dark (rgba(0, 0, 0, 0.6) or similar)
+- **Image Container**: 16px–24px border-radius
+- **Close Button**: Primary accent color #2d9b6b, with hover-glow animation
+- **Close Button Focus**: Visible outline, color #2d9b6b
+- **Entrance Animation**: Fade-in 300ms (optional scale-in for emphasis)
+- **Reduced Motion**: Instant appearance or opacity-only fade
+
+### Section Wrapper
+- **Background**: Alternating white (#ffffff), warm off-white (#fafaf8), warm linen (#f5f4f1)
+- **Vertical Padding**: 64px–96px (desktop), 48px (mobile), using spacing tokens
+- **Divider Below**: 2px, week-specific accent color (or incoming week's accent)
+- **Entrance Animation**: Fade-in-slide-up 300ms with design system preset
+- **Reduced Motion**: Opacity-only fade or instant appearance
+
+### Footer
+- **Background**: Warm neutral or primary dark tone (e.g., #2d2d2d or #fafaf8 depending on contrast choice)
+- **Text**: Typography tokens for footer (14–16px, weight 400–500)
+- **Text Color**: #1a1a1a (headings) or #2d2d2d (body)
+- **Link Hover**: Transition to primary accent #2d9b6b in 200–250ms
+- **Contrast**: WCAG AA (4.5:1) against background
+- **Padding**: 48px vertical, 32px horizontal (desktop); 32px vertical, 24px horizontal (mobile)
+
+### Button (General)
+- **Primary Button**: Warm Green (#2d9b6b), full-pill (9999px), 8px 24px padding, weight 500, hover-glow animation
+- **Secondary Button**: White background, 2px solid #2d9b6b border, full-pill, weight 500, hover transition to green background or stronger glow
+- **Disabled State**: Opacity 0.5 or gray tone (#c4c4c4)
+
 ## 12. Agent Prompt Guide
 
 ### Quick Color Reference
