@@ -16,19 +16,20 @@ export function Navbar({ sections }: NavbarProps) {
 
   return (
     <header
-      className="sticky top-0 z-50 h-[var(--nav-height)] backdrop-blur"
+      className="sticky top-0 z-50 backdrop-blur transition-colors duration-200"
       style={{
-        backgroundColor: 'var(--color-green-600)',
+        backgroundColor: 'var(--color-bg-white)',
         boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
-        borderBottom: '1px solid var(--color-neutral-200)',
+        borderBottom: '2px solid var(--color-border-subtle)',
+        height: 'var(--nav-height)',
       }}
     >
       <div className="h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
         <span
-          className="font-bold text-sm sm:text-base shrink-0"
-          style={{ color: 'var(--color-neutral-50)' }}
+          className="font-bold text-sm sm:text-base shrink-0 transition-colors duration-200"
+          style={{ color: 'var(--color-text-primary)' }}
         >
-          Stewardship App
+          Stewardship in Action
         </span>
         <nav className="overflow-x-auto scrollbar-hide">
           <ul className="flex items-center gap-1 sm:gap-2">
@@ -39,21 +40,21 @@ export function Navbar({ sections }: NavbarProps) {
                   <a
                     href={`#${section.id}`}
                     aria-current={isActive ? "page" : undefined}
-                    className="whitespace-nowrap px-3 py-1.5 rounded-md text-sm transition-colors font-medium"
+                    className="whitespace-nowrap px-3 py-1.5 rounded-md text-sm transition-all font-medium"
                     style={{
-                      color: isActive ? 'var(--color-amber-300)' : 'var(--color-neutral-50)',
-                      borderBottom: isActive ? '2px solid var(--color-amber-300)' : 'none',
+                      color: isActive ? 'var(--color-primary)' : 'var(--color-text-secondary)',
+                      borderBottom: isActive ? '2px solid var(--color-primary)' : 'none',
                       paddingBottom: isActive ? '6px' : '8px',
                       transitionDuration: 'var(--duration-interaction)',
                     }}
                     onMouseEnter={(e) => {
                       if (!isActive) {
-                        (e.currentTarget as HTMLElement).style.color = 'var(--color-amber-300)';
+                        (e.currentTarget as HTMLElement).style.color = 'var(--color-primary)';
                       }
                     }}
                     onMouseLeave={(e) => {
                       if (!isActive) {
-                        (e.currentTarget as HTMLElement).style.color = 'var(--color-neutral-50)';
+                        (e.currentTarget as HTMLElement).style.color = 'var(--color-text-secondary)';
                       }
                     }}
                   >
