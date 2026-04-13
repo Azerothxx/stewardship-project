@@ -18,21 +18,26 @@ export function ImageTile({ item }: ImageTileProps) {
       type="button"
       onClick={() => open(item)}
       aria-label={`View full size: ${item.alt}`}
-      className="group relative w-full overflow-hidden rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 transition-all duration-250 hover:shadow-md"
+      className="group relative w-full overflow-hidden border-2 focus-visible:outline-2 focus-visible:outline-offset-2 transition-all duration-250 hover:shadow-md"
       style={{
         aspectRatio: `${item.width} / ${item.height}`,
         backgroundColor: 'var(--color-border-subtle)',
         boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)',
         outlineColor: 'var(--color-primary)',
         borderRadius: 'var(--radius-md)',
+        borderColor: 'var(--color-border-subtle)',
       } as React.CSSProperties}
       onMouseEnter={(e) => {
         if (!reducedMotion) {
           e.currentTarget.style.boxShadow = '0 4px 8px rgba(0, 0, 0, 0.15)';
+          e.currentTarget.style.borderColor = 'var(--color-primary)';
+          e.currentTarget.style.transform = 'scale(1.05)';
         }
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.1)';
+        e.currentTarget.style.borderColor = 'var(--color-border-subtle)';
+        e.currentTarget.style.transform = 'scale(1)';
         const caption = e.currentTarget.querySelector('[data-caption]') as HTMLElement;
         if (caption && !reducedMotion) {
           caption.style.transform = 'translateY(100%)';

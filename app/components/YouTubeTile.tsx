@@ -36,13 +36,25 @@ export function YouTubeTile({ item }: YouTubeTileProps) {
   }
 
   return (
-    <div className="relative w-full overflow-hidden rounded-md transition-all duration-250 hover:shadow-md" style={{ aspectRatio: "16 / 9", borderRadius: 'var(--radius-md)' }}>
+    <div className="relative w-full overflow-hidden border-2 transition-all duration-250 hover:shadow-md" style={{ aspectRatio: "16 / 9", borderRadius: 'var(--radius-md)', borderColor: 'var(--color-border-subtle)' }}>
       <button
         type="button"
         onClick={() => setPlaying(true)}
         aria-label={`Play video: ${item.title}`}
-        className="group relative h-full w-full rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 transition-transform duration-250"
+        className="group relative h-full w-full focus-visible:outline-2 focus-visible:outline-offset-2 transition-all duration-250"
         style={{ outlineColor: 'var(--color-primary)', borderRadius: 'var(--radius-md)' } as React.CSSProperties}
+        onMouseEnter={(e) => {
+          if (!reducedMotion) {
+            (e.currentTarget.parentElement as HTMLElement).style.borderColor = 'var(--color-primary)';
+            (e.currentTarget.parentElement as HTMLElement).style.transform = 'scale(1.05)';
+          }
+        }}
+        onMouseLeave={(e) => {
+          if (!reducedMotion) {
+            (e.currentTarget.parentElement as HTMLElement).style.borderColor = 'var(--color-border-subtle)';
+            (e.currentTarget.parentElement as HTMLElement).style.transform = 'scale(1)';
+          }
+        }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
