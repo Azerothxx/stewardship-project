@@ -110,16 +110,20 @@ function LightboxModal({
       }}
     >
       {/*
-       * T-037: Dynamic sizing — outer wrapper constrains to 90vw/90dvw and
-       * lets the image container's aspect-ratio + maxHeight determine final size.
-       * Caption is a flex sibling so its width always matches the image container.
+       * T-037 (revised): Dynamic sizing via fit-content + intrinsic Image sizing.
+       * - .lightbox-inner: width:fit-content shrinks to actual rendered image width.
+       *   max-width: 90vw fallback / 90dvw for supporting browsers (two declarations in CSS class).
+       * - <Image> with explicit width/height props + CSS max-width/max-height/width:auto/height:auto
+       *   renders at natural size capped by viewport, maintaining aspect ratio.
+       * - Caption is a flex sibling — its 100% width = image rendered width (not viewport width).
+       * - Close button is in a row above the image, right-aligned within image width.
+       *   This is correct affordance: button sits at top-right of the image frame.
        */}
       <div
-        className="flex flex-col items-stretch"
-        style={{ maxWidth: "min(90vw, 90dvw)" }}
+        className="lightbox-inner flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close button row */}
+        {/* Close button — right-aligned within the image frame */}
         <div className="flex justify-end mb-2">
           <button
             ref={closeButtonRef}
@@ -139,33 +143,32 @@ function LightboxModal({
           </button>
         </div>
 
-        {/* Image container — sizes dynamically to natural aspect ratio */}
-        <div
+        {/* Image — intrinsic sizing: width/height auto, capped by max-width/max-height.
+            Aspect ratio preserved by the browser naturally (no explicit aspect-ratio needed).
+            fit-content wrapper shrinks to this rendered width, so caption matches exactly. */}
+        <Image
+          src={item.src}
+          alt={item.alt}
+          width={item.width}
+          height={item.height}
+          sizes="(max-width: 768px) 90vw, 75vh"
           style={{
-            width: "100%",
-            maxWidth: `${item.width}px`,
-            aspectRatio: `${item.width} / ${item.height}`,
+            display: "block",
+            width: "auto",
+            height: "auto",
+            maxWidth: "min(90vw, 90dvw)",
             maxHeight: "75vh",
-            position: "relative",
-            overflow: "hidden",
             borderRadius: "var(--radius-lg)",
             animation: "scale-in var(--duration-entrance-scale) var(--ease-out) both",
           }}
-        >
-          <Image
-            src={item.src}
-            alt={item.alt}
-            fill
-            className="object-contain"
-          />
-        </div>
+        />
 
-        {/* Caption — width equals rendered image container width; text wraps within */}
+        {/* Caption — 100% of fit-content wrapper = rendered image width; white for contrast */}
         {item.caption && (
           <p
             className="text-center mt-2"
             style={{
-              color: "var(--color-gray-400)",
+              color: "var(--color-white)",
               fontSize: "var(--type-caption-size)",
               lineHeight: 1.5,
               wordBreak: "break-word",

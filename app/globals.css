@@ -272,6 +272,13 @@ body {
     min-height: 100dvh;
 }
 
+/* T-037: Lightbox inner container — dvw with vw fallback */
+.lightbox-inner {
+    max-width: 90vw;
+    max-width: 90dvw;
+    width: fit-content;
+}
+
 @keyframes chevron-bounce {
     0%,
     100% {

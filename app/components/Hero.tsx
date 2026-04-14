@@ -9,14 +9,14 @@ export function Hero({ title, tagline }: HeroProps) {
   return (
     <Section
       id="hero"
-      className="hero-full-height flex flex-col"
+      className="hero-full-height flex flex-col content-width"
       style={{
         background: `
           radial-gradient(ellipse 80% 60% at 20% 30%, rgba(24, 226, 153, 0.13) 0%, transparent 55%),
           radial-gradient(ellipse 60% 50% at 75% 70%, rgba(24, 226, 153, 0.08) 0%, transparent 50%),
           var(--color-white)
         `,
-        paddingInline: "var(--h-padding-mobile)",
+        // paddingInline handled by content-width className below for responsive desktop/mobile
       }}
     >
       {/* Main content — flex-1 so it expands and centers vertically */}
@@ -25,7 +25,7 @@ export function Hero({ title, tagline }: HeroProps) {
         style={{
           maxWidth: "var(--content-max-width)",
           paddingTop: "96px",
-          paddingBottom: "48px",
+          paddingBottom: "64px",
         }}
       >
         {/* Eyebrow label */}
