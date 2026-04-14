@@ -12,8 +12,8 @@ export const weeks: Week[] = [
                 kind: "image",
                 src: "/placeholders/week-1-a.jpg",
                 alt: "Sapling",
-                width: 500,
-                height: 400,
+                width: 200,
+                height: 100,
                 caption: "Sapling",
             },
             {
