@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "Stewardship App",
+    title: "Stewardship",
     description:
         "A weekly visual documentation of our team's efforts and progress.",
 };
