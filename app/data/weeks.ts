@@ -127,12 +127,6 @@ export const weeks: Week[] = [
                 caption: "Watering of Plants",
             },
             {
-                kind: "youtube",
-                videoId: "vUkznoh5o-8",
-                title: "Week 4 — Nature Stewardship",
-                caption: "Watering of Plants",
-            },
-            {
                 kind: "image",
                 src: "/placeholders/week-4-b.jpeg",
                 alt: "Garden Clean-Up",
@@ -154,6 +148,12 @@ export const weeks: Week[] = [
                 alt: "Watering of Plants",
                 width: 600,
                 height: 700,
+                caption: "Watering of Plants",
+            },
+            {
+                kind: "youtube",
+                videoId: "vUkznoh5o-8",
+                title: "Week 4 — Nature Stewardship",
                 caption: "Watering of Plants",
             },
         ],
