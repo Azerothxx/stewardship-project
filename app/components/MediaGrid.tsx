@@ -18,7 +18,7 @@ export function MediaGrid({ items, weekAccentColor }: MediaGridProps) {
   return (
     <div
       ref={gridRef}
-      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
       style={{ gap: "var(--space-md)" }}
     >
       {items.map((item, index) => (

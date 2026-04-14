@@ -25,9 +25,13 @@ export default function Page() {
                 {weeks.map((week, index) => (
                     <div key={week.id}>
                         <WeekSection week={week} index={index} />
-                        {/* Week section divider — gradient fade using week accent color */}
+                        {/* T-039: divider uses outgoing week accent (kit content-visual R3) */}
                         {index < weeks.length - 1 && (
-                            <div className="week-divider" aria-hidden="true" />
+                            <div
+                                className="week-divider"
+                                style={{ "--divider-accent": `var(--color-week-${index + 1})` } as React.CSSProperties}
+                                aria-hidden="true"
+                            />
                         )}
                     </div>
                 ))}

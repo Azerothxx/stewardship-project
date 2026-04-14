@@ -1,12 +1,12 @@
 export function Footer() {
   return (
     <footer
+      className="content-width"
       style={{
         backgroundColor: "var(--color-white)",
         borderTop: "1px solid rgba(0,0,0,0.05)",
         paddingTop: "48px",
         paddingBottom: "48px",
-        paddingInline: "var(--h-padding-mobile)",
       }}
     >
       <div
