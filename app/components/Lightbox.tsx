@@ -109,32 +109,45 @@ function LightboxModal({
         animation: "fade-in var(--duration-entrance-fade) var(--ease-out) both",
       }}
     >
+      {/*
+       * T-037: Dynamic sizing — outer wrapper constrains to 90vw/90dvw and
+       * lets the image container's aspect-ratio + maxHeight determine final size.
+       * Caption is a flex sibling so its width always matches the image container.
+       */}
       <div
-        className="relative max-w-5xl w-full max-h-[90vh] flex items-center justify-center"
+        className="flex flex-col items-stretch"
+        style={{ maxWidth: "min(90vw, 90dvw)" }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close button — brand green, hover glow */}
-        <button
-          ref={closeButtonRef}
-          onClick={onClose}
-          aria-label="Close lightbox"
-          className="lightbox-close absolute -top-10 right-0 text-2xl font-medium rounded"
-          style={{
-            color: "var(--color-brand-green)",
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            outline: "none",
-            transition: "box-shadow var(--duration-interaction) ease",
-          }}
-        >
-          ✕
-        </button>
-        {/* Image container */}
+        {/* Close button row */}
+        <div className="flex justify-end mb-2">
+          <button
+            ref={closeButtonRef}
+            onClick={onClose}
+            aria-label="Close lightbox"
+            className="lightbox-close text-2xl font-medium rounded"
+            style={{
+              color: "var(--color-brand-green)",
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              outline: "none",
+              transition: "box-shadow var(--duration-interaction) ease",
+            }}
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* Image container — sizes dynamically to natural aspect ratio */}
         <div
-          className="relative w-full overflow-hidden"
           style={{
+            width: "100%",
+            maxWidth: `${item.width}px`,
             aspectRatio: `${item.width} / ${item.height}`,
+            maxHeight: "75vh",
+            position: "relative",
+            overflow: "hidden",
             borderRadius: "var(--radius-lg)",
             animation: "scale-in var(--duration-entrance-scale) var(--ease-out) both",
           }}
@@ -146,14 +159,16 @@ function LightboxModal({
             className="object-contain"
           />
         </div>
+
+        {/* Caption — width equals rendered image container width; text wraps within */}
         {item.caption && (
           <p
-            className="absolute bottom-0 left-0 right-0 text-center py-2"
+            className="text-center mt-2"
             style={{
-              backgroundColor: "rgba(0,0,0,0.6)",
-              color: "#fafafa",
+              color: "var(--color-gray-400)",
               fontSize: "var(--type-caption-size)",
-              borderRadius: "0 0 var(--radius-lg) var(--radius-lg)",
+              lineHeight: 1.5,
+              wordBreak: "break-word",
             }}
           >
             {item.caption}

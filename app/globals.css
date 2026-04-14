@@ -266,6 +266,12 @@ body {
     }
 }
 
+/* T-036: Hero full viewport height — dvh with vh fallback */
+.hero-full-height {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
 @keyframes chevron-bounce {
     0%,
     100% {
